@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoooHeaven & Mom | Order Custom Packs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fef3f7; /* Very light pink background */
+        }
+        .card {
+            box-shadow: 0 10px 15px -3px rgba(236, 72, 153, 0.1), 0 4px 6px -4px rgba(236, 72, 153, 0.1);
+        }
+        input[type="number"]::-webkit-inner-spin-button, 
+        input[type="number"]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        .text-rose-500 { color: #ec4899; }
+        .text-rose-700 { color: #be185d; } /* Deep Rose Pink */
+        .bg-rose-100 { background-color: #fce7f3; } /* Light Pink */
+        .bg-rose-600 { background-color: #e31868; } /* Button Pink */
+        .hover\:bg-rose-700:hover { background-color: #be185d; }
+        .focus\:ring-rose-500:focus { border-color: #ec4899; box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.5); }
+        .font-pacifico { font-family: 'Pacifico', cursive; }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-xl mx-auto">
+
+        <!-- Header with New Logo Concept A -->
+        <header class="text-center mb-8">
+            <div class="flex items-center justify-center mb-2">
+                <svg class="w-8 h-8 text-rose-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+                </svg>
+                <div class="text-4xl font-pacifico text-rose-700 leading-tight">
+                    SoooHeaven
+                </div>
+                <div class="text-xl font-bold text-gray-600 ml-1">
+                    & Mom
+                </div>
+            </div>
+            <p class="text-gray-500 mt-2 text-sm font-semibold">Styled. Packed. Delivered. The party done right.</p>
+        </header>
+
+        <!-- Order Card -->
+        <div class="card bg-white p-6 sm:p-8 rounded-2xl border border-rose-200">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b border-rose-100 pb-3">
+                Custom Guest Favor Packs 🇿🇦 (R 44.25 each)
+            </h2>
+            <p class="text-sm text-gray-600 mb-6">
+                Price includes custom label, local SA snacks (Korn Bites, Zoom, Chocolate), small toy, and assembly/packaging.
+            </p>
+            
+            <!-- Form -->
+            <form id="orderForm">
+                
+                <!-- Theme Name Input -->
+                <div class="mb-5">
+                    <label for="childName" class="block text-sm font-medium text-gray-700 mb-1">Child's Name & Age (for Custom Label)</label>
+                    <input type="text" id="childName" required placeholder="e.g., Sophia, 4th Birthday" class="w-full px-4 py-2 border border-rose-300 rounded-lg focus:ring-rose-500 focus:border-rose-500 transition duration-150">
+                </div>
+
+                <!-- Theme / Color Input -->
+                <div class="mb-5">
+                    <label for="theme" class="block text-sm font-medium text-gray-700 mb-1">Theme / Color Request (e.g., Pink & Blue Tropical)</label>
+                    <input type="text" id="theme" required placeholder="e.g., Lilo & Stitch Aesthetic, Safari Jungle, Boho Rainbow" class="w-full px-4 py-2 border border-rose-300 rounded-lg focus:ring-rose-500 focus:border-rose-500 transition duration-150">
+                </div>
+
+                <!-- Quantity Input -->
+                <div class="mb-6">
+                    <label for="quantity" class="block text-sm font-medium text-gray-700 mb-1">Number of Guest Favor Packs (Min. 8)</label>
+                    <input type="number" id="quantity" value="10" min="8" required 
+                           class="w-full px-4 py-2 text-xl text-center border-2 border-rose-300 rounded-lg focus:ring-rose-500 focus:border-rose-500 transition duration-150">
+                    <p id="minOrderWarning" class="text-xs text-rose-500 mt-1 hidden">Minimum order quantity is 8 packs.</p>
+                </div>
+
+                <!-- Total Display -->
+                <div class="bg-rose-100 p-4 rounded-xl mb-6 flex justify-between items-center border-l-4 border-rose-700">
+                    <span class="text-lg font-semibold text-gray-700">Estimated Total (ZAR):</span>
+                    <span id="totalPrice" class="text-3xl font-extrabold text-rose-700">R 0.00</span>
+                </div>
+
+                <!-- Order Button -->
+                <button type="submit" class="w-full bg-rose-600 text-white py-3 rounded-xl font-bold text-lg hover:bg-rose-700 transition duration-200 focus:outline-none focus:ring-4 focus:ring-rose-500 focus:ring-opacity-50">
+                    Submit Order Request
+                </button>
+            </form>
+        </div>
+
+        <!-- Footer Note -->
+        <p class="text-center text-xs text-gray-500 mt-6">
+            We will contact you within 24 hours to confirm theme details, delivery date, and secure payment.
+        </p>
+    </div>
+
+    <!-- Custom Modal Structure (Unchanged) -->
+    <div id="customModal" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white p-6 sm:p-8 rounded-xl max-w-sm w-full text-center shadow-2xl transform scale-95 transition-transform duration-300">
+            <svg class="mx-auto h-12 w-12 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h3 class="mt-4 text-xl font-bold text-gray-900">Request Sent!</h3>
+            <p id="modalMessage" class="mt-2 text-sm text-gray-500"></p>
+            <button onclick="closeModal()" class="mt-5 w-full bg-rose-600 text-white py-2 rounded-lg hover:bg-rose-700">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const UNIT_PRICE = 44.25; // Rands per Guest Favor Pack
+        const MIN_QTY = 8;
+        const quantityInput = document.getElementById('quantity');
+        const totalPriceElement = document.getElementById('totalPrice');
+        const minOrderWarning = document.getElementById('minOrderWarning');
+        const orderForm = document.getElementById('orderForm');
+        const customModal = document.getElementById('customModal');
+        const modalMessage = document.getElementById('modalMessage');
+        const childNameInput = document.getElementById('childName');
+        const themeInput = document.getElementById('theme');
+
+        // Function to calculate and update the total price
+        function calculateTotal() {
+            let qty = parseInt(quantityInput.value, 10);
+            
+            // Input validation and warning display
+            if (isNaN(qty) || qty < MIN_QTY) {
+                qty = MIN_QTY; 
+                quantityInput.value = MIN_QTY;
+                minOrderWarning.classList.remove('hidden');
+            } else {
+                minOrderWarning.classList.add('hidden');
+            }
+
+            const total = (qty * UNIT_PRICE);
+            // Function to format Rand currency (R 0 000.00)
+            const formattedTotal = total.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+            totalPriceElement.textContent = 'R ' + formattedTotal; 
+        }
+
+        // Event listeners
+        quantityInput.addEventListener('input', calculateTotal);
+        orderForm.addEventListener('submit', handleFormSubmit);
+
+        // Handle form submission
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const qty = parseInt(quantityInput.value, 10);
+            if (qty < MIN_QTY) {
+                calculateTotal(); 
+                return;
+            }
+
+            const name = childNameInput.value.trim();
+            const theme = themeInput.value.trim();
+            const total = totalPriceElement.textContent;
+
+            // In a real application, this is where you would send the order data to a database (like Firestore) or an email service.
+            // Since we are simulating, we display the success message:
+            modalMessage.innerHTML = `Thank you for your request for **${qty} Guest Favor Packs** for **${name}'s** party with the **${theme}** aesthetic.<br><br>We will be in touch shortly via WhatsApp to confirm your total of **${total}** and arrange payment.`;
+            showModal();
+            // Clear inputs after successful submission (optional)
+            // orderForm.reset();
+            // calculateTotal();
+        }
+        
+        // Modal functions (since alert() is forbidden)
+        function showModal() {
+            customModal.classList.remove('hidden');
+            customModal.classList.add('flex');
+        }
+
+        function closeModal() {
+            customModal.classList.add('hidden');
+            customModal.classList.remove('flex');
+        }
+
+        // Initialize total calculation on load
+        window.onload = calculateTotal;
+
+    </script>
+</body>
+</html>
+
